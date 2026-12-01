@@ -204,7 +204,7 @@ function hyo_register_blocks()
       $block_path,
       [
         'editor_script' => $handle,
-        'editor_style' => $editor_style_handles,
+        'style' => $editor_style_handles,
       ]
     );
   }

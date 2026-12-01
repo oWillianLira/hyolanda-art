@@ -35,19 +35,6 @@ import '../blocks/landing/hero/parallax';
 
 The block only applies the parallax behavior on the frontend.
 
-## CTA behavior
-
-Each CTA is optional. A CTA is rendered when either its text or URL is populated.
-
-Each CTA supports:
-
-- Text
-- URL
-- Primary / Secondary style
-- Theme background color
-- Theme text color
-- Open in a new tab
-
 ## Title formatting
 
 The title uses Gutenberg `RichText`.

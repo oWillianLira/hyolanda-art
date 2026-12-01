@@ -2,32 +2,6 @@ const { RichText, useBlockProps } = wp.blockEditor;
 
 import { getColorClass, getFontClass } from '@utils/block-presets';
 
-function Cta({ text, url, target, style, backgroundColor, textColor }) {
-  if (!text && !url) {
-    return null;
-  }
-
-  const className = [
-    'landing-hero__cta',
-    `landing-hero__cta--${style}`,
-    getColorClass(backgroundColor, 'background'),
-    getColorClass(textColor),
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  return (
-    <a
-      className={className}
-      href={url || '#'}
-      target={target ? '_blank' : undefined}
-      rel={target ? 'noopener noreferrer' : undefined}
-    >
-      {text}
-    </a>
-  );
-}
-
 export default function Save({ attributes }) {
   const {
     title,
@@ -40,18 +14,6 @@ export default function Save({ attributes }) {
     backgroundColor,
     backgroundImageUrl,
     backgroundPosition,
-    cta1Text,
-    cta1Url,
-    cta1Target,
-    cta1Style,
-    cta1BackgroundColor,
-    cta1TextColor,
-    cta2Text,
-    cta2Url,
-    cta2Target,
-    cta2Style,
-    cta2BackgroundColor,
-    cta2TextColor,
   } = attributes;
 
   const blockProps = useBlockProps.save({
@@ -100,26 +62,6 @@ export default function Save({ attributes }) {
             .join(' ')}
           value={title}
         />
-
-        <div className="landing-hero__ctas">
-          <Cta
-            text={cta1Text}
-            url={cta1Url}
-            target={cta1Target}
-            style={cta1Style}
-            backgroundColor={cta1BackgroundColor}
-            textColor={cta1TextColor}
-          />
-
-          <Cta
-            text={cta2Text}
-            url={cta2Url}
-            target={cta2Target}
-            style={cta2Style}
-            backgroundColor={cta2BackgroundColor}
-            textColor={cta2TextColor}
-          />
-        </div>
       </div>
     </section>
   );

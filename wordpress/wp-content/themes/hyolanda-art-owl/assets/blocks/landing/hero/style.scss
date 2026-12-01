@@ -45,48 +45,6 @@
     }
   }
 
-  &__ctas {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-family: var(--wp--preset--font-family--primary, sans-serif);
-    gap: 16px;
-    margin-top: 36px;
-  }
-
-  &__cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 36px;
-    border-radius: 4px;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.2;
-    text-decoration: none;
-    transition: 250ms;
-
-    &--primary {
-      background-color: var(--wp--preset--color--blue-dark, #272344);
-      color: var(--wp--preset--color--yellow, #ffd802);
-
-      &:hover {
-        background-color: var(--wp--preset--color--yellow, #ffd802);
-        color: var(--wp--preset--color--blue-dark, #272344) !important;
-      }
-    }
-
-    &--secondary {
-      background-color: var(--wp--preset--color--white, #fff);
-      color: var(--wp--preset--color--blue-dark, #272344);
-
-      &:hover {
-        background-color: var(--wp--preset--color--blue-dark, #272344);
-        color: var(--wp--preset--color--white, #fff) !important;
-      }
-    }
-  }
-
   &.has-background {
     background-color: var(--wp--preset--color--base, transparent);
   }
@@ -102,13 +60,5 @@
   .landing-hero {
     height: 100vh;
     max-height: 920px;
-
-    &__ctas {
-      align-items: center;
-    }
-
-    &__cta {
-      width: 80%;
-    }
   }
 }

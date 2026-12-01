@@ -68,11 +68,7 @@ assets/js/
 
 Reusable JavaScript utilities shared by different parts of the theme.
 
-Imports use the Vite alias:
-
-```js
-import { normalizeUrl } from '@utils/links';
-```
+Imports from this directory can use the `@utils` Vite alias.
 
 ### `inc/`
 
