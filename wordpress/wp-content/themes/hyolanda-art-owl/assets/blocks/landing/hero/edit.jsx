@@ -1,8 +1,8 @@
 const {
   InspectorControls,
+  InnerBlocks,
   MediaUpload,
   MediaUploadCheck,
-  RichText,
   useBlockProps,
   useSettings,
 } = wp.blockEditor;
@@ -10,13 +10,16 @@ const { Button, PanelBody, SelectControl } = wp.components;
 const { Fragment } = wp.element;
 
 import {
-  getColorClass,
   getColorValue,
-  getFontClass,
-  getFontFamilyOptions,
   getPaletteOptions,
   normalizePresets,
 } from '@utils/block-presets';
+const ALLOWED_BLOCKS = [
+  'core/paragraph',
+  'core/heading',
+  'core/buttons',
+  'core/button',
+];
 const BACKGROUND_POSITIONS = [
   { label: 'Center Center', value: 'center center' },
   { label: 'Center Top', value: 'center top' },
@@ -26,26 +29,12 @@ const BACKGROUND_POSITIONS = [
 ];
 
 export default function Edit({ attributes, setAttributes }) {
-  const {
-    title,
-    subtitle,
-    titleFontFamily,
-    subtitleFontFamily,
-    titleColor,
-    subtitleColor,
-    backgroundType,
-    backgroundColor,
-    backgroundImageUrl,
-    backgroundPosition,
-  } = attributes;
+  const { backgroundType, backgroundColor, backgroundImageUrl, backgroundPosition } =
+    attributes;
 
-  const [rawPalette, rawFontFamilies] = useSettings(
-    'color.palette',
-    'typography.fontFamilies',
-  );
+  const [rawPalette] = useSettings('color.palette');
 
   const palette = normalizePresets(rawPalette);
-  const fontFamilies = normalizePresets(rawFontFamilies);
 
   const blockProps = useBlockProps({
     className: [
@@ -73,38 +62,6 @@ export default function Edit({ attributes, setAttributes }) {
   return (
     <Fragment>
       <InspectorControls>
-        <PanelBody title="Typography" initialOpen>
-          <SelectControl
-            label="Title font"
-            value={titleFontFamily}
-            options={getFontFamilyOptions(fontFamilies)}
-            onChange={(value) => setAttributes({ titleFontFamily: value })}
-          />
-
-          <SelectControl
-            label="Subtitle font"
-            value={subtitleFontFamily}
-            options={getFontFamilyOptions(fontFamilies)}
-            onChange={(value) => setAttributes({ subtitleFontFamily: value })}
-          />
-        </PanelBody>
-
-        <PanelBody title="Colors" initialOpen={false}>
-          <SelectControl
-            label="Title color"
-            value={titleColor}
-            options={getPaletteOptions(palette)}
-            onChange={(value) => setAttributes({ titleColor: value })}
-          />
-
-          <SelectControl
-            label="Subtitle color"
-            value={subtitleColor}
-            options={getPaletteOptions(palette)}
-            onChange={(value) => setAttributes({ subtitleColor: value })}
-          />
-        </PanelBody>
-
         <PanelBody title="Background" initialOpen={false}>
           <SelectControl
             label="Background type"
@@ -186,33 +143,12 @@ export default function Edit({ attributes, setAttributes }) {
 
       <section {...blockProps}>
         <div className="landing-hero__content">
-          <RichText
-            tagName="p"
-            className={[
-              'landing-hero__subtitle',
-              getColorClass(subtitleColor),
-              getFontClass(subtitleFontFamily),
-            ]
-              .filter(Boolean)
-              .join(' ')}
-            value={subtitle}
-            onChange={(value) => setAttributes({ subtitle: value })}
-            placeholder="Add a subtitle..."
-          />
-
-          <RichText
-            tagName="h1"
-            className={[
-              'landing-hero__title',
-              getColorClass(titleColor),
-              getFontClass(titleFontFamily),
-            ]
-              .filter(Boolean)
-              .join(' ')}
-            value={title}
-            onChange={(value) => setAttributes({ title: value })}
-            placeholder="Add a title..."
-            allowedFormats={['core/italic', 'core/bold', 'core/link']}
+          <InnerBlocks
+            allowedBlocks={ALLOWED_BLOCKS}
+            template={[
+              ['core/paragraph', { placeholder: 'Add a subtitle...' }],
+              ['core/heading', { level: 1, placeholder: 'Add a title...' }],
+            ]}
           />
         </div>
       </section>

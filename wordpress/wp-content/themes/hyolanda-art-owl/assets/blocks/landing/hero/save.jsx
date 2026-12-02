@@ -1,15 +1,9 @@
-const { RichText, useBlockProps } = wp.blockEditor;
+const { InnerBlocks, useBlockProps } = wp.blockEditor;
 
-import { getColorClass, getFontClass } from '@utils/block-presets';
+import { getColorClass } from '@utils/block-presets';
 
 export default function Save({ attributes }) {
   const {
-    title,
-    subtitle,
-    titleFontFamily,
-    subtitleFontFamily,
-    titleColor,
-    subtitleColor,
     backgroundType,
     backgroundColor,
     backgroundImageUrl,
@@ -39,29 +33,7 @@ export default function Save({ attributes }) {
   return (
     <section {...blockProps}>
       <div className="landing-hero__content">
-        <RichText.Content
-          tagName="p"
-          className={[
-            'landing-hero__subtitle',
-            getColorClass(subtitleColor),
-            getFontClass(subtitleFontFamily),
-          ]
-            .filter(Boolean)
-            .join(' ')}
-          value={subtitle}
-        />
-
-        <RichText.Content
-          tagName="h1"
-          className={[
-            'landing-hero__title',
-            getColorClass(titleColor),
-            getFontClass(titleFontFamily),
-          ]
-            .filter(Boolean)
-            .join(' ')}
-          value={title}
-        />
+        <InnerBlocks.Content />
       </div>
     </section>
   );
