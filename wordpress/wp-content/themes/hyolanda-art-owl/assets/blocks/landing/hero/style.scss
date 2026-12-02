@@ -21,27 +21,13 @@
     margin: 0 auto;
     padding: 96px 0;
     text-align: center;
-  }
 
-  &__subtitle {
-    margin: 0 0 18px;
-    font-size: 18px;
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: -1;
-  }
-
-  &__title {
-    margin: 0;
-    letter-spacing: -1px;
-    line-height: 1.2;
-    font-size: 60px;
-    font-weight: 400;
-
-    em,
-    i {
-      font-family: var(--wp--preset--font-family--secondary, serif);
-      font-style: italic;
+    .wp-block-heading {
+      em,
+      i {
+        font-family: var(--wp--preset--font-family--secondary, serif);
+        font-style: italic;
+      }
     }
   }
 
